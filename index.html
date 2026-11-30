@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DP Motor Service｜帝普中置電機保固後維修服務，由東勳能源有限公司提供。">
+  <meta name="theme-color" content="#102b43">
+  <title>DP Motor Service｜DP 電機保固後維修</title>
+  <style>
+    :root {
+      --navy: #102b43;
+      --blue: #176b83;
+      --teal: #23879a;
+      --ink: #203447;
+      --muted: #657786;
+      --pale: #edf5f7;
+      --line: #d8e4e8;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: #f7fafb;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: var(--navy); color: var(--white);
+      padding: 18px 0; border-bottom: 4px solid var(--teal);
+    }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+    .brand { font-weight:800; font-size:1.15rem; letter-spacing:.04em; }
+    .brand small { display:block; color:#c8d8e2; font-size:.78rem; font-weight:400; letter-spacing:.08em; }
+    nav { display:flex; gap:22px; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:#e8f1f5; font-size:.92rem; }
+    nav a:hover { color:#8ed2dc; }
+    .hero {
+      background: linear-gradient(130deg, #102b43, #194b64);
+      color:white; text-align:center; padding:76px 20px 70px;
+    }
+    .eyebrow { color:#b9d7df; letter-spacing:.12em; font-size:.95rem; }
+    h1 { font-size:clamp(2rem, 5vw, 3.25rem); line-height:1.2; margin:14px 0; }
+    .hero p { color:#d8e7ec; margin:0 auto; max-width:720px; font-size:1.05rem; }
+    .hero .tag { display:inline-block; margin-top:26px; padding:9px 20px; border:1px solid #75b8c4; border-radius:3px; color:#e5f5f7; }
+    section { padding:64px 0; }
+    .section-title { margin:0 0 10px; font-size:1.8rem; color:var(--navy); }
+    .section-lead { color:var(--muted); margin:0 0 28px; }
+    .rule { height:4px; width:100%; background:var(--teal); margin:14px 0 30px; }
+    .about-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card {
+      background:white; border:1px solid var(--line); padding:24px;
+      box-shadow:0 5px 18px rgba(16,43,67,.045);
+    }
+    .card h3 { margin:0 0 8px; color:var(--blue); font-size:1.18rem; }
+    .card p { margin:0; color:var(--muted); }
+    .service { background:#eef5f7; }
+    .service-grid { display:grid; grid-template-columns: minmax(260px, .9fr) 1.1fr; gap:38px; align-items:center; }
+    .service-photo { width:100%; max-height:520px; object-fit:cover; display:block; border:8px solid white; box-shadow:0 6px 24px rgba(16,43,67,.12); }
+    .service-copy h3 { color:var(--navy); font-size:1.45rem; margin:0 0 10px; }
+    .brand-list { margin-top:26px; padding:18px 20px; background:white; border-left:4px solid var(--teal); }
+    .brand-list strong { display:block; margin-bottom:6px; }
+    .brand-list span { color:var(--blue); font-weight:700; }
+    .contact {
+      background:var(--blue); color:white; text-align:center; padding:34px 20px;
+    }
+    .contact h2 { margin:0 0 8px; font-size:1.45rem; }
+    .contact p { margin:4px 0; color:#d9edf1; }
+    .about-footer h2 { text-align:center; }
+    .about-footer p {
+      max-width: 900px; margin: 22px auto 0; text-align: justify;
+      text-justify: inter-ideograph; line-height: 1.9;
+    }
+    footer { text-align:center; padding:18px 20px 26px; color:#82919b; font-size:.82rem; }
+
+    /* 三個折頁收合時使用相同的模組高度與垂直置中規格 */
+    .accordion-section {
+      padding: 0 !important;
+      margin: 0 !important;
+      min-height: 96px;
+      display: flex;
+      align-items: stretch;
+    }
+    .accordion-section > .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+      display: flex;
+      align-items: stretch;
+    }
+    .info-accordion {
+      width: 100%;
+      margin: 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .info-accordion summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      height: 96px;
+      min-height: 96px;
+      flex: 0 0 96px;
+      box-sizing: border-box;
+      padding: 0 28px;
+      color: var(--navy);
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: left;
+    }
+    .info-accordion summary::-webkit-details-marker { display: none; }
+    .accordion-heading {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+    }
+    .section-icon {
+      width: 25px;
+      height: 25px;
+      flex: 0 0 25px;
+      display: block;
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .accordion-indicator {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      display: block;
+      border-right: 2px solid var(--teal);
+      border-bottom: 2px solid var(--teal);
+      transform: rotate(45deg);
+      transition: transform .2s ease;
+      margin: 0 8px 0 0;
+      align-self: center;
+    }
+    .info-accordion[open] .accordion-indicator {
+      transform: rotate(225deg);
+    }
+    .accordion-content { padding: 4px 28px 24px; }
+    .partner-list {
+      list-style:none; margin:0; padding:0; display:grid; gap:14px;
+      color:var(--muted); font-size:1rem;
+    }
+    .partner-list li { line-height:1.65; }
+    .model-list { margin:0; }
+    .notice-copy { color:var(--muted); }
+    .notice-copy { margin:0; line-height:1.85; text-align:justify; text-justify:inter-ideograph; }
+    @media (max-width:760px) {
+      .accordion-section {
+        padding: 0 !important;
+        min-height: 88px;
+      }
+      .info-accordion summary {
+        height: 88px;
+        min-height: 88px;
+        flex-basis: 88px;
+        padding: 0 2px;
+        font-size: 1.2rem;
+        line-height: 1.25;
+      }
+      .accordion-heading {
+        align-items: center;
+        height: 100%;
+      }
+      .section-icon,
+      .accordion-indicator {
+        align-self: center;
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+      .accordion-content { padding: 2px 28px 20px; }
+    }
+    @media (max-width:760px) {
+      .nav { align-items:flex-start; flex-direction:column; }
+      nav { gap:14px; }
+      .hero { padding:58px 18px; }
+      section { padding:48px 0; }
+      .about-grid, .service-grid { grid-template-columns:1fr; }
+      .service-grid { gap:24px; }
+      .locations-table th, .locations-table td { padding:12px 10px; font-size:.94rem; }
+    }
+  </style>
+</head>
+<body>
+
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">DP MOTOR SERVICE</div>
+    <h1>DP 電機保固後維修</h1>
+    <p>為搭載 DP 中置電機的電輔車，提供原車保固過期後的馬達維修服務，可透過合作維修據點洽詢與安排。</p>
+  </section>
+
+
+
+
+
+  <section class="accordion-section" id="bike-models">
+    <div class="wrap">
+      <details class="info-accordion">
+        <summary>
+          <span class="accordion-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="6" cy="17" r="3"/>
+              <circle cx="18" cy="17" r="3"/>
+              <path d="M6 17 10 8h4l4 9M9 11h7M12 8l-2-3H7"/>
+              <path d="M14 8h3"/>
+            </svg>
+            <span>可維修車種型號</span>
+          </span>
+          <span class="accordion-indicator" aria-hidden="true"></span>
+        </summary>
+        <div class="accordion-content">
+          <ul class="partner-list model-list">
+            <li>Hasa（EFR1／ECG／ECL）</li>
+            <li>Eimark（E9／富駒）</li>
+            <li>其他搭載 DP 中置電機的電輔車款</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="accordion-section" id="locations">
+    <div class="wrap">
+      <details class="info-accordion">
+        <summary>
+          <span class="accordion-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+            <span>全台合作維修洽詢據點</span>
+          </span>
+          <span class="accordion-indicator" aria-hidden="true"></span>
+        </summary>
+        <div class="accordion-content">
+          <ul class="partner-list">
+            <li>主活單車／花蓮奇跡（花蓮）</li>
+            <li>義瑾單車（龍潭）</li>
+            <li>DNA 單車（竹北）</li>
+            <li>凱立單車（高雄）</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="accordion-section" id="notice">
+    <div class="wrap">
+      <details class="info-accordion">
+        <summary>
+          <span class="accordion-heading">
+            <svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3h8l4 4v14H5V3h2Z"/>
+              <path d="M14 3v5h5M8 12h8M8 16h8"/>
+              <path d="m8 9 1.5 1.5L12 8"/>
+            </svg>
+            <span>維修注意事項</span>
+          </span>
+          <span class="accordion-indicator" aria-hidden="true"></span>
+        </summary>
+        <div class="accordion-content">
+          <p class="notice-copy">維修服務範圍、送修方式、檢測流程、費用及其他注意事項，將於確認內容後補充公告。送修前請先透過合作維修據點洽詢。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="contact about-footer" id="about">
+    <h2>關於我們</h2>
+    <p>東勳能源有限公司具備電輔車三電系統整合及供應鏈管理經驗，涵蓋鋰電池、電機、控制器與儀表，並具備零組件供應及產品規格協調經驗。</p>
+  </section>
+</main>
+<footer>© 東勳能源有限公司</footer>
+</body>
+</html>
